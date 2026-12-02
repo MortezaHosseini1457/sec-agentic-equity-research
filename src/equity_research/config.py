@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field, SecretStr, model_validator
 class Settings(BaseModel):
     sec_identity: str
     dahl_api_key: SecretStr = SecretStr("")
-    llm_model: str = "deepseek-ai/DeepSeek-V4-Flash-0731"
+    llm_model: str = "zai-org/GLM-5.3-Flash"
     llm_base_url: str = "https://inference.dahl.global/v1"
     llm_timeout: float = Field(45, gt=0)
     data_dir: Path = Path("data")
