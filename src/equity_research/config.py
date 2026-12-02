@@ -6,12 +6,15 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, SecretStr, model_validator
 
+DAHL_BASE_URL = "https://inference.dahl.global/v1"
+
 
 class Settings(BaseModel):
     sec_identity: str
+    llm_api_key: SecretStr = SecretStr("")
     dahl_api_key: SecretStr = SecretStr("")
     llm_model: str = "zai-org/GLM-5.3-Flash"
-    llm_base_url: str = "https://inference.dahl.global/v1"
+    llm_base_url: str = DAHL_BASE_URL
     llm_timeout: float = Field(45, gt=0)
     data_dir: Path = Path("data")
     cache_ttl_hours: float = Field(6, gt=0)
@@ -41,7 +44,10 @@ class Settings(BaseModel):
     def model_client(self):
         from langchain_openai import ChatOpenAI
 
-        if not self.dahl_api_key.get_secret_value():
-            raise ValueError("Set DAHL_API_KEY to enable narrative synthesis and natural-language planning.")
-        return ChatOpenAI(model=self.llm_model, api_key=self.dahl_api_key,
+        key = self.llm_api_key
+        if not key.get_secret_value() and self.llm_base_url.rstrip("/") == DAHL_BASE_URL:
+            key = self.dahl_api_key
+        if not key.get_secret_value():
+            raise ValueError("Set LLM_API_KEY to enable model-assisted research.")
+        return ChatOpenAI(model=self.llm_model, api_key=key,
                           base_url=self.llm_base_url, timeout=self.llm_timeout, max_retries=1)

@@ -14,7 +14,7 @@
    TOKENIZERS_PARALLELISM = "false"
    ```
 
-   Add a top-level `DAHL_API_KEY` entry in Streamlit Secrets if the hosted app should generate narrative answers. A public deployment can expose the owner’s API allowance to visitor traffic. Leave the key unset for a public preview with deterministic financial research and ranked filing excerpts.
+   Add a top-level `LLM_API_KEY` entry in Streamlit Secrets if the hosted app should generate narrative answers. A public deployment can expose the owner’s API allowance to visitor traffic. Leave the key unset for a public preview with deterministic financial research and ranked filing excerpts.
 
 4. Deploy and wait for the build to finish. Open the public URL and check that Overview loads. In Research Chat, select AAPL and ask “Latest annual revenue?” to verify a response with an SEC source. Verify the app from a signed-out browser before sharing the URL.
 
