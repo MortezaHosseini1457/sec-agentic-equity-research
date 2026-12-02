@@ -63,6 +63,7 @@ class State(TypedDict, total=False):
     comparison: list[dict]
     warnings: list[str]
     comparative_findings: list[dict]
+    comparison_synthesis: list[dict]
 
 
 class Research:
@@ -348,10 +349,52 @@ class Research:
                                      "sources": [*ranked[0]["sources"][metric], *ranked[-1]["sources"][metric]]})
             return {"comparison": list(rows.values()), "warnings": warnings, "comparative_findings": findings}
 
+        graph.add_node("synthesize", self.synthesize_comparison)
         graph.add_node("company_research", self.research_node)
         graph.add_node("compare", aggregate)
         graph.add_edge(START, "plan_comparison")
         graph.add_conditional_edges("plan_comparison", fan_out, ["company_research"])
         graph.add_edge("company_research", "compare")
-        graph.add_edge("compare", END)
+        graph.add_edge("compare", "synthesize")
+        graph.add_edge("synthesize", END)
         return graph.compile()
+
+
+    @staticmethod
+    def synthesize_comparison(state):
+        """Build a short narrative from validated comparisons and individual facts."""
+        rows = {row["company"]: row for row in state["comparison"]}
+        sentences = []
+
+        def append(sentence, sources):
+            if sources and all(source.get("url") for source in sources):
+                sentences.append({"sentence": sentence, "sources": sources})
+
+        for finding in state["comparative_findings"]:
+            high = rows[finding["highest"]]
+            low = rows[finding["lowest"]]
+            metric = finding["metric"]
+            label = metric.replace("_", " ")
+            delta = finding["difference"]
+            if metric.endswith(("_margin", "_yoy")):
+                gap = f"{delta * 100:.2f} percentage points"
+            elif metric in {"current_ratio", "debt_to_equity"}:
+                gap = f"{delta:.2f}x"
+            else:
+                gap = f"{delta:,.2f} {high['currency']}"
+            append(
+                f"{high['company']}'s {label} exceeded {low['company']}'s by {gap} "
+                f"for the period ended {high['end']}.",
+                finding["sources"],
+            )
+
+        if not sentences:
+            for company, row in rows.items():
+                revenue = row.get("metrics", {}).get("revenue")
+                if revenue is not None:
+                    append(
+                        f"{company} reported revenue of {revenue:,.2f} {row['currency']} "
+                        f"for its own fiscal period from {row['start']} through {row['end']}.",
+                        row["sources"].get("revenue", []),
+                    )
+        return {"comparison_synthesis": sentences}

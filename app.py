@@ -125,19 +125,23 @@ def markdown_report(reports):
     return "\n\n".join(sections)
 
 
+def synthesis_lines(findings):
+    for finding in findings:
+        links = dict.fromkeys(source["url"] for source in finding["sources"])
+        citations = " ".join(f"[SEC {index}]({url})" for index, url in enumerate(links, 1))
+        yield f"{finding['sentence']} {citations}"
+
+
 def downloads(result, key):
     reports = result["reports"]
     left, middle, right = st.columns(3)
     summary = markdown_report(reports)
     if result.get("warnings"):
         summary += "\n\n## Comparison limitations\n\n" + "\n".join(result["warnings"])
-    if result.get("comparative_findings"):
-        summary += "\n\n## Comparable findings"
-        for finding in result["comparative_findings"]:
-            summary += f"\n- {finding['metric']}: highest {finding['highest']}, lowest {finding['lowest']}."
-            for number, citation in enumerate(finding["sources"], 1):
-                if citation["url"]:
-                    summary += f" [SEC {number}]({citation['url']})"
+    if result.get("comparison_synthesis"):
+        summary += "\n\n## Comparison synthesis\n\n" + "\n\n".join(
+            synthesis_lines(result["comparison_synthesis"])
+        )
     left.download_button("Download Markdown", summary, "report.md", key=f"{key}-md")
     middle.download_button("Download JSON", json.dumps(result, default=str, indent=2), "report.json",
                            "application/json", key=f"{key}-json")
@@ -248,15 +252,10 @@ else:
                         if metric.endswith("margin"):
                             chart.update_yaxes(tickformat=".1%")
                         st.plotly_chart(chart)
-        if result.get("comparative_findings"):
-            st.subheader("Comparable findings")
-            for finding in result["comparative_findings"]:
-                label = finding["metric"].replace("_", " ").title()
-                citations = " ".join(
-                    f"[SEC {number}]({source['url']})"
-                    for number, source in enumerate(finding["sources"], 1) if source["url"]
-                )
-                st.markdown(f"**{label}** ? Highest {finding['highest']}, lowest {finding['lowest']}. {citations}")
+        if result.get("comparison_synthesis"):
+            st.subheader("Comparison synthesis")
+            for line in synthesis_lines(result["comparison_synthesis"]):
+                st.markdown(line)
         for index, report in enumerate(result["reports"]):
             show_report(report, f"compare-{index}")
         downloads(result, "comparison")
