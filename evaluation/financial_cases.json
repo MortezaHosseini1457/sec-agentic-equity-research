@@ -1,0 +1,202 @@
+[
+  {
+    "company": "AAPL",
+    "end": "2024-09-28",
+    "metric": "revenue",
+    "question": "What was AAPL's revenue for the year ended 2024-09-28?",
+    "expected": 391035000000,
+    "unit": "USD",
+    "reference_accession": "0000320193-24-000123",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm"
+  },
+  {
+    "company": "AAPL",
+    "end": "2024-09-28",
+    "metric": "gross_profit",
+    "question": "What was AAPL's gross profit for the year ended 2024-09-28?",
+    "expected": 180683000000,
+    "unit": "USD",
+    "reference_accession": "0000320193-24-000123",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm"
+  },
+  {
+    "company": "AAPL",
+    "end": "2024-09-28",
+    "metric": "operating_income",
+    "question": "What was AAPL's operating income for the year ended 2024-09-28?",
+    "expected": 123216000000,
+    "unit": "USD",
+    "reference_accession": "0000320193-24-000123",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm"
+  },
+  {
+    "company": "AAPL",
+    "end": "2024-09-28",
+    "metric": "net_income",
+    "question": "What was AAPL's net income for the year ended 2024-09-28?",
+    "expected": 93736000000,
+    "unit": "USD",
+    "reference_accession": "0000320193-24-000123",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm"
+  },
+  {
+    "company": "AAPL",
+    "end": "2024-09-28",
+    "metric": "eps",
+    "question": "What was AAPL's diluted earnings per share for the year ended 2024-09-28?",
+    "expected": 6.08,
+    "unit": "USD/shares",
+    "reference_accession": "0000320193-24-000123",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm"
+  },
+  {
+    "company": "AAPL",
+    "end": "2023-09-30",
+    "metric": "revenue",
+    "question": "What was AAPL's revenue for the year ended 2023-09-30?",
+    "expected": 383285000000,
+    "unit": "USD",
+    "reference_accession": "0000320193-24-000123",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm"
+  },
+  {
+    "company": "AAPL",
+    "end": "2023-09-30",
+    "metric": "gross_profit",
+    "question": "What was AAPL's gross profit for the year ended 2023-09-30?",
+    "expected": 169148000000,
+    "unit": "USD",
+    "reference_accession": "0000320193-24-000123",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm"
+  },
+  {
+    "company": "AAPL",
+    "end": "2023-09-30",
+    "metric": "operating_income",
+    "question": "What was AAPL's operating income for the year ended 2023-09-30?",
+    "expected": 114301000000,
+    "unit": "USD",
+    "reference_accession": "0000320193-24-000123",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm"
+  },
+  {
+    "company": "AAPL",
+    "end": "2023-09-30",
+    "metric": "net_income",
+    "question": "What was AAPL's net income for the year ended 2023-09-30?",
+    "expected": 96995000000,
+    "unit": "USD",
+    "reference_accession": "0000320193-24-000123",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm"
+  },
+  {
+    "company": "AAPL",
+    "end": "2023-09-30",
+    "metric": "eps",
+    "question": "What was AAPL's diluted earnings per share for the year ended 2023-09-30?",
+    "expected": 6.13,
+    "unit": "USD/shares",
+    "reference_accession": "0000320193-24-000123",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm"
+  },
+  {
+    "company": "NVDA",
+    "end": "2025-01-26",
+    "metric": "revenue",
+    "question": "What was NVDA's revenue for the year ended 2025-01-26?",
+    "expected": 130497000000,
+    "unit": "USD",
+    "reference_accession": "0001045810-25-000023",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"
+  },
+  {
+    "company": "NVDA",
+    "end": "2025-01-26",
+    "metric": "gross_profit",
+    "question": "What was NVDA's gross profit for the year ended 2025-01-26?",
+    "expected": 97858000000,
+    "unit": "USD",
+    "reference_accession": "0001045810-25-000023",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"
+  },
+  {
+    "company": "NVDA",
+    "end": "2025-01-26",
+    "metric": "operating_income",
+    "question": "What was NVDA's operating income for the year ended 2025-01-26?",
+    "expected": 81453000000,
+    "unit": "USD",
+    "reference_accession": "0001045810-25-000023",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"
+  },
+  {
+    "company": "NVDA",
+    "end": "2025-01-26",
+    "metric": "net_income",
+    "question": "What was NVDA's net income for the year ended 2025-01-26?",
+    "expected": 72880000000,
+    "unit": "USD",
+    "reference_accession": "0001045810-25-000023",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"
+  },
+  {
+    "company": "NVDA",
+    "end": "2025-01-26",
+    "metric": "eps",
+    "question": "What was NVDA's diluted earnings per share for the year ended 2025-01-26?",
+    "expected": 2.94,
+    "unit": "USD/shares",
+    "reference_accession": "0001045810-25-000023",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"
+  },
+  {
+    "company": "NVDA",
+    "end": "2024-01-28",
+    "metric": "revenue",
+    "question": "What was NVDA's revenue for the year ended 2024-01-28?",
+    "expected": 60922000000,
+    "unit": "USD",
+    "reference_accession": "0001045810-25-000023",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"
+  },
+  {
+    "company": "NVDA",
+    "end": "2024-01-28",
+    "metric": "gross_profit",
+    "question": "What was NVDA's gross profit for the year ended 2024-01-28?",
+    "expected": 44301000000,
+    "unit": "USD",
+    "reference_accession": "0001045810-25-000023",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"
+  },
+  {
+    "company": "NVDA",
+    "end": "2024-01-28",
+    "metric": "operating_income",
+    "question": "What was NVDA's operating income for the year ended 2024-01-28?",
+    "expected": 32972000000,
+    "unit": "USD",
+    "reference_accession": "0001045810-25-000023",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"
+  },
+  {
+    "company": "NVDA",
+    "end": "2024-01-28",
+    "metric": "net_income",
+    "question": "What was NVDA's net income for the year ended 2024-01-28?",
+    "expected": 29760000000,
+    "unit": "USD",
+    "reference_accession": "0001045810-25-000023",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"
+  },
+  {
+    "company": "NVDA",
+    "end": "2024-01-28",
+    "metric": "eps",
+    "question": "What was NVDA's diluted earnings per share for the year ended 2024-01-28?",
+    "expected": 1.19,
+    "unit": "USD/shares",
+    "reference_accession": "0001045810-25-000023",
+    "reference_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"
+  }
+]

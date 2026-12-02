@@ -1,7 +1,13 @@
 # Evaluation
 
-Fixture tests cover cutoff eligibility, amended filings, deterministic arithmetic, missing input handling, cache fallback, routing, branch synchronization and session isolation. Run with `pytest -q`.
+## Recorded portfolio benchmark
 
-For a fixed filing set, use `FilingSearch.search(..., strategy="semantic")` for the dense top-k baseline and the default search for hybrid ranking. Use the same candidate filings and model for each. The graph adds Company Facts and evidence validation. The original implementation also used five dense hits, so set `RETRIEVAL_TOP_K=5` for both retrieval runs when reproducing that cutoff.
+Run `python evaluation/financial.py` against a local SEC cache containing Apple and NVIDIA submissions and Company Facts. The script runs the financial service for each of 20 fixed questions. Each value is independently transcribed from the consolidated statements in the linked 10-K. The four fiscal periods come from two issuers, and the five values per period share the same source documents. Questions identify the target metric and period explicitly. This measures structured extraction and provenance, and bypasses natural-language routing.
 
-Run the initial fixed benchmark with `python evaluation/run.py`. The three numbers were checked against the Apple 2024 and NVIDIA 2025 consolidated statements. Filing-level scores and numeric matches are computed per case. Live measurements and qualitative or ambiguous cases remain pending. Evaluate acceptable accessions and relevant chunk ranks separately from numeric results, citation correctness and abstention. For timing, take separate cold and warm cache measurements. Record model-call counts and token usage from actual provider responses.
+A numeric hit requires exact agreement in USD or USD per share. A citation hit requires the expected SEC URL, accession, period, unit, value, and an eligible publication date. Measurements include local SQLite reads and financial calculations for each case. They exclude SEC network time, model generation, and UI rendering.
+
+Run `python evaluation/lexical.py` with the NVIDIA FY2025 10-K in the local filing index. BM25 ranks all cached chunks for that accession. A top-five hit must contain both the expected label and the reported figure. The relevance rule is lexical and can miss formatting variants. This is a within-filing BM25 test and leaves hybrid, semantic, and cross-filing recall unmeasured.
+
+[Financial cases](../evaluation/financial_cases.json) ? [Financial results](../evaluation/financial_results.json) ? [Lexical results](../evaluation/lexical_results.json)
+
+The optional `python evaluation/run.py` exercises dense and hybrid retrieval against live SEC sources and loads BGE. Fixture-based regression tests are available with `pytest -q`.

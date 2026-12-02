@@ -1,0 +1,38 @@
+{
+  "method": "BM25 over unmodified cached chunks",
+  "accession": "0001045810-25-000023",
+  "chunks": 472,
+  "k": 5,
+  "hits": 2,
+  "cases": 4,
+  "results": [
+    {
+      "question": "What was total revenue?",
+      "label": "revenue",
+      "amount_millions": "130497",
+      "first_hit_rank": null,
+      "latency_ms": 0.88
+    },
+    {
+      "question": "What was gross profit?",
+      "label": "gross profit",
+      "amount_millions": "97858",
+      "first_hit_rank": 5,
+      "latency_ms": 0.61
+    },
+    {
+      "question": "How much operating income did NVIDIA report?",
+      "label": "operating income",
+      "amount_millions": "81453",
+      "first_hit_rank": null,
+      "latency_ms": 0.96
+    },
+    {
+      "question": "What was net income?",
+      "label": "net income",
+      "amount_millions": "72880",
+      "first_hit_rank": 2,
+      "latency_ms": 1.54
+    }
+  ]
+}
