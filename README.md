@@ -2,7 +2,7 @@
 
 A Streamlit workspace for researching public companies through SEC filings. Calculate fundamentals from XBRL, explore filing disclosures, and compare companies with source citations and explicit reporting periods.
 
-[Run locally](#run-locally) ? [Research examples](#research-examples) ? [Community Cloud deployment](docs/deployment.md)
+[**Live Demo**](https://sec-agentic-equity-research-unbngt4ejvxmfvvqrf58kb.streamlit.app/) · [Run locally](#run-locally) ? [Research examples](#research-examples) ? [Community Cloud deployment](docs/deployment.md)
 
 ## Features
 
