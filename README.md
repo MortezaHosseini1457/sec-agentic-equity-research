@@ -28,6 +28,31 @@ flowchart LR
     H <--> C
 ```
 
+The diagrams below are generated from the compiled LangGraph workflows.
+
+### Research Chat
+
+```mermaid
+graph TD;
+	__start__ --> supervisor;
+	supervisor -.-> both;
+	supervisor -.-> filings;
+	supervisor -.-> financial;
+	both --> __end__;
+	filings --> __end__;
+	financial --> __end__;
+```
+
+### Company Comparison
+
+```mermaid
+graph TD;
+	__start__ --> plan_comparison;
+	company_research --> compare;
+	plan_comparison -.-> company_research;
+	compare --> __end__;
+```
+
 **Stack** ? Python 3.11, Streamlit, LangChain, LangGraph, EdgarTools, Unstructured, BGE, FAISS, BM25, SQLite, Plotly, and pytest. Narrative synthesis uses `zai-org/GLM-5.3-Flash` via Dahl when configured.
 
 ## Run locally
