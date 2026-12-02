@@ -70,14 +70,50 @@ Set `SEC_IDENTITY` to a name and contact email in `.env`. Add `DAHL_API_KEY` for
 
 ## Research examples
 
-The financial examples use previously retrieved official SEC data and an as-of date of 2025-03-01. The qualitative example is a direct review of the filing.
+For the three financial examples, set **As of** to **March 1, 2025** and **Reporting period** to **annual**. The results below came from the app's financial workflows using cached official SEC responses. The qualitative walkthrough pairs a suggested app query with a manually verified filing excerpt.
 
-| Use case | Result and SEC evidence | Walkthrough |
-| --- | --- | --- |
-| Quantitative analysis | Apple fiscal 2024 operating margin was **31.51%**. [SEC filing](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm) | [Calculation](examples/aapl-profitability.md) |
-| Qualitative filing research | Apple disclosed manufacturing concentration among a small group of outsourcing partners. [Apple 2024 Form 10-K, Item 1A](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm) | [Risk disclosure](examples/aapl-supply-chain-risk.md) |
-| Multi-company comparison | Apple reported **$391.035B** and NVIDIA reported **$130.497B** over different fiscal windows. [SEC filing](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm) ? [SEC filing](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm) | [Period comparison](examples/aapl-nvda-comparison.md) |
-| Financial Q&A | Research Chat returned Apple annual revenue of **$391.035B** for the period ended 2024-09-28. [SEC filing](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm) | [Prompt and result](examples/aapl-revenue-question.md) |
+### 1. Calculate Apple's operating margin
+
+**Question.** How much operating income did Apple earn per dollar of net sales in fiscal 2024?
+
+**In the app.** Open **Company Analysis**, enter `AAPL`, select **Generate company report**, and read the **Operating Margin** KPI.
+
+| Fiscal year ended | Net sales | Operating income | Operating margin |
+| --- | ---: | ---: | ---: |
+| September 28, 2024 | $391.035B | $123.216B | **31.51%** |
+
+**Interpretation.** Dividing operating income by net sales gives about **31.5 cents of operating income per dollar of sales**. The calculation uses the unrounded filing amounts. [Apple Form 10-K, consolidated statements of operations](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm) ? [Calculation details](examples/aapl-profitability.md)
+
+### 2. Trace Apple's manufacturing concentration risk to the filing
+
+**Question.** What risk does Apple disclose about relying on outsourcing partners for manufacturing?
+
+**In the app.** Open **Research Chat**, set **Company override** to `AAPL`, and ask the question above. Open the **Filing evidence** section to inspect retrieved excerpts and their source links.
+
+**Verified filing finding.** Apple reports that a significant share of its manufacturing is concentrated among a small number of outsourcing partners, often in single locations. The company explains that outsourcing reduces its direct control over production and distribution, which can affect its ability to adapt to changing conditions. This finding comes from a manual review of the filing. [Apple Form 10-K, Item 1A](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm) ? [Evidence details](examples/aapl-supply-chain-risk.md)
+
+### 3. Compare Apple and NVIDIA with fiscal dates visible
+
+**Question.** What annual revenues had Apple and NVIDIA reported by the cutoff, and do the fiscal windows align?
+
+**In the app.** Open **Compare Companies**, enter `AAPL, NVDA`, and select **Compare companies**. Read the period boundaries in the side-by-side table and check the warning above it.
+
+| Company | Fiscal period | Reported revenue | Source |
+| --- | --- | ---: | --- |
+| Apple | October 1, 2023 to September 28, 2024 | $391.035B | [Apple Form 10-K](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm) |
+| NVIDIA | January 29, 2024 to January 26, 2025 | $130.497B | [NVIDIA Form 10-K](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm) |
+
+**App output.** ?Selected financial periods or currencies differ. Side-by-side figures require context.? Both amounts are in USD. The warning is triggered by the different fiscal windows. [Comparison details](examples/aapl-nvda-comparison.md)
+
+### 4. Answer an as-of revenue question in Research Chat
+
+**In the app.** Open **Research Chat**, set **Company override** to `AAPL`, and ask:
+
+> Latest annual revenue?
+
+**App output.** **$391.035 billion** for the annual period ended **September 28, 2024**.
+
+The March 1, 2025 cutoff controls which filings were available to answer the question. The period-end date identifies when Apple earned the reported revenue. Use the SEC link in the answer to audit the reported figure. [Apple Form 10-K](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm) ? [Prompt and result](examples/aapl-revenue-question.md)
 
 ## Methodology and limits
 
